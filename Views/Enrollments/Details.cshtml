@@ -1,0 +1,50 @@
+﻿@model Student_Information_System.Models.Enrollment
+
+@{
+    ViewData["Title"] = "Enrollment Details";
+}
+
+<h1>Enrollment Details</h1>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">Student</dt>
+            <dd class="col-sm-9">@Model.Student?.FirstName @Model.Student?.LastName</dd>
+
+            <dt class="col-sm-3">Student Email</dt>
+            <dd class="col-sm-9">@Model.Student?.Email</dd>
+
+            <dt class="col-sm-3">Subject</dt>
+            <dd class="col-sm-9">@Model.Subject?.SubjectName</dd>
+
+            <dt class="col-sm-3">Subject Code</dt>
+            <dd class="col-sm-9">@Model.Subject?.SubjectCode</dd>
+
+            <dt class="col-sm-3">Instructor</dt>
+            <dd class="col-sm-9">@Model.Subject?.Instructor?.FirstName @Model.Subject?.Instructor?.LastName</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.EnrollmentDate)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.EnrollmentDate)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Grade)</dt>
+            <dd class="col-sm-9">
+                @if (!string.IsNullOrEmpty(Model.Grade))
+                {
+                    <span class="badge bg-@(Model.Grade == "A" ? "success" : Model.Grade == "F" ? "danger" : "warning")">
+                        @Model.Grade
+                    </span>
+                }
+                else
+                {
+                    <span class="badge bg-secondary">Not Graded</span>
+                }
+            </dd>
+        </dl>
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.EnrollmentId" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

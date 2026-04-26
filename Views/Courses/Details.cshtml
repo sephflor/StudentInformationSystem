@@ -1,0 +1,61 @@
+﻿@model Student_Information_System.Models.Course
+
+@{
+    ViewData["Title"] = "Course Details";
+}
+
+<h1>Course Details</h1>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseCode)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseCode)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.CourseName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.CourseName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Credits)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Credits)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Department)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Department.DepartmentName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Description)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Description)</dd>
+        </dl>
+
+        <h4>Enrolled Students</h4>
+        @if (Model.Students != null && Model.Students.Any())
+        {
+            <table class="table table-sm">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr>
+                            <td>@student.FirstName @student.LastName</td>
+                            <td>@student.Email</td>
+                            <td>@student.PhoneNumber</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No students enrolled in this course.</p>
+        }
+
+        <div>
+            <a asp-action="Edit" asp-route-id="@Model.CourseId" class="btn btn-warning">Edit</a>
+            <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+        </div>
+    </div>
+</div>

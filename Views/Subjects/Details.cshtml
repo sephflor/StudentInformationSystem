@@ -1,0 +1,66 @@
+﻿@model Student_Information_System.Models.Subject
+
+@{
+    ViewData["Title"] = "Subject Details";
+}
+
+<h1>Subject Details</h1>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SubjectCode)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.SubjectCode)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.SubjectName)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.SubjectName)</dd>
+
+            <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Credits)</dt>
+            <dd class="col-sm-9">@Html.DisplayFor(model => model.Credits)</dd>
+
+            <dt class="col-sm-3">Instructor</dt>
+            <dd class="col-sm-9">@Model.Instructor?.FirstName @Model.Instructor?.LastName</dd>
+        </dl>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header bg-info text-white">
+        <h4>Enrolled Students</h4>
+    </div>
+    <div class="card-body">
+        @if (Model.Enrollments != null && Model.Enrollments.Any())
+        {
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Student Name</th>
+                        <th>Email</th>
+                        <th>Enrollment Date</th>
+                        <th>Grade</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var enrollment in Model.Enrollments)
+                    {
+                        <tr>
+                            <td>@enrollment.Student?.FirstName @enrollment.Student?.LastName</td>
+                            <td>@enrollment.Student?.Email</td>
+                            <td>@enrollment.EnrollmentDate.ToShortDateString()</td>
+                            <td>@(enrollment.Grade ?? "Not Graded")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        }
+        else
+        {
+            <p>No students enrolled in this subject.</p>
+        }
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Edit" asp-route-id="@Model.SubjectId" class="btn btn-warning">Edit</a>
+    <a asp-action="Index" class="btn btn-secondary">Back to List</a>
+</div>
